@@ -8,6 +8,9 @@ Optional:
     - pre_signed_url
     - region
     - retention_period
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -16,6 +19,10 @@ EOT
     pre_signed_url         = optional(string)
     region                 = optional(string)
     retention_period       = optional(number)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }

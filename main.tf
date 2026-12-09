@@ -6,5 +6,13 @@ resource "aws_db_instance_automated_backups_replication" "db_instance_automated_
   pre_signed_url         = each.value.pre_signed_url
   region                 = each.value.region
   retention_period       = each.value.retention_period
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
